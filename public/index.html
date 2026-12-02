@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RobôZap · banco vetorial e RAG</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Projeto de Banco de Dados · pgvector + RAG</p>
+        <h1>RobôZap</h1>
+        <p class="lede">
+          Assistente de atendimento no WhatsApp. A pergunta vira um vetor, o Postgres
+          devolve os trechos mais parecidos e a resposta é escrita só com esse contexto.
+        </p>
+      </div>
+      <div id="status" class="status">Conferindo o banco…</div>
+    </header>
+
+    <main>
+      <section class="chat-panel">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="suggestions" id="suggestions"></div>
+        <form id="ask-form">
+          <label for="question">Pergunta do cliente</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="3"
+            maxlength="2000"
+            placeholder="Ex.: se eu desligar o notebook o atendimento para?"
+            required
+          ></textarea>
+          <button type="submit" id="ask-button">Consultar a base</button>
+        </form>
+      </section>
+
+      <aside>
+        <section>
+          <h2>Busca vetorial</h2>
+          <p id="retrieval-empty" class="muted">
+            A última consulta mostra o começo do embedding, o limiar e os trechos
+            ordenados por similaridade de cosseno.
+          </p>
+          <dl id="retrieval" class="meta" hidden></dl>
+          <ol id="sources" class="sources"></ol>
+        </section>
+
+        <section>
+          <h2>Base de conhecimento</h2>
+          <ul id="documents" class="documents"></ul>
+          <form id="doc-form">
+            <label for="title">Novo documento</label>
+            <input id="title" name="title" maxlength="120" placeholder="Título" required />
+            <textarea
+              id="content"
+              name="content"
+              rows="5"
+              maxlength="20000"
+              placeholder="Cole aqui um texto da empresa. Ele será fatiado, transformado em embedding e gravado no pgvector."
+              required
+            ></textarea>
+            <div class="row">
+              <button type="submit">Indexar texto</button>
+              <button type="button" id="reindex" class="secondary">Reindexar pasta</button>
+            </div>
+          </form>
+          <p id="doc-feedback" class="muted"></p>
+        </section>
+      </aside>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

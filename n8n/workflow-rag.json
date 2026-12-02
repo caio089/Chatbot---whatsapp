@@ -1,0 +1,78 @@
+{
+  "name": "RobôZap — consulta RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "7c1a6a40-6a1e-4d1c-9c1a-0b5d5a1e1001",
+      "name": "Receber pergunta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "robozap-rag"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json.body.question || $json.body.pergunta || $json.question || $json.pergunta }) }}",
+        "options": {}
+      },
+      "id": "7c1a6a40-6a1e-4d1c-9c1a-0b5d5a1e1002",
+      "name": "Consultar RAG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [540, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { resposta: $json.answer, usouBase: $json.grounded, fontes: $json.sources, busca: $json.retrieval } }}",
+        "options": {}
+      },
+      "id": "7c1a6a40-6a1e-4d1c-9c1a-0b5d5a1e1003",
+      "name": "Devolver resposta",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [820, 300]
+    }
+  ],
+  "connections": {
+    "Receber pergunta": {
+      "main": [
+        [
+          {
+            "node": "Consultar RAG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar RAG": {
+      "main": [
+        [
+          {
+            "node": "Devolver resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

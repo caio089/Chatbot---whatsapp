@@ -1,0 +1,175 @@
+:root {
+  color-scheme: light;
+  --paper: #f3efe4;
+  --ink: #1d1a16;
+  --muted: #645d53;
+  --line: #ddd4c4;
+  --card: #fffdf8;
+  --green: #0e6b4f;
+  --green-dark: #084936;
+  --amber: #a15c07;
+  --danger: #8d2f2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #efe7d2 0, transparent 28rem),
+    var(--paper);
+}
+
+.top, main {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: end;
+  padding: 2rem 0 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--green);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.lede, .muted { color: var(--muted); line-height: 1.5; }
+.lede { max-width: 42rem; margin: 0.4rem 0 0; }
+
+.status {
+  min-width: 15rem;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font-size: 0.92rem;
+}
+
+.status strong { display: block; }
+.status.bad { border-color: #e3b4b4; color: var(--danger); }
+.status.ok { border-color: #b7d7cb; }
+
+main {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+.chat-panel, aside section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 1rem;
+}
+
+aside { display: grid; gap: 1rem; align-content: start; }
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.messages {
+  min-height: 22rem;
+  max-height: 32rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-bottom: 0.5rem;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.bubble.user {
+  margin-left: auto;
+  background: var(--green);
+  color: white;
+}
+
+.bubble.bot { background: #f6f1e6; }
+
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
+
+.suggestions button, button.secondary {
+  background: transparent;
+  color: var(--green-dark);
+  border: 1px solid var(--line);
+}
+
+label { display: block; font-size: 0.85rem; margin-bottom: 0.35rem; }
+
+textarea, input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 0.8rem;
+  padding: 0.75rem;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin-top: 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  background: var(--green);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.meta { display: grid; grid-template-columns: 8rem 1fr; gap: 0.35rem 0.6rem; margin: 0; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; overflow-wrap: anywhere; }
+
+.sources, .documents { list-style: none; padding: 0; margin: 0.8rem 0 0; }
+.sources li, .documents li {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+
+.sources li.rejected { opacity: 0.62; }
+
+.source-top, .doc-top { display: flex; justify-content: space-between; gap: 0.5rem; }
+.score { font-variant-numeric: tabular-nums; color: var(--green-dark); }
+.bar { height: 0.35rem; background: #efe8da; border-radius: 99px; margin: 0.35rem 0; }
+.bar span { display: block; height: 100%; background: var(--green); border-radius: inherit; }
+.excerpt, .documents small { color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 860px) {
+  .top, main { display: block; }
+  h1 { font-size: 2.3rem; }
+  .status { margin-top: 1rem; }
+  aside section { margin-top: 1rem; }
+}

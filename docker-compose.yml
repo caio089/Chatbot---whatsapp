@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: chatbot-pgvector
+    environment:
+      POSTGRES_USER: chatbot
+      POSTGRES_PASSWORD: chatbot
+      POSTGRES_DB: chatbot
+    ports:
+      - "5433:5432"
+    volumes:
+      - chatbot_pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatbot -d chatbot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Bônus da disciplina: o n8n recebe a pergunta e chama a API de RAG.
+  # No Mac, host.docker.internal aponta para o Node que roda na máquina.
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: chatbot-n8n
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: America/Sao_Paulo
+    volumes:
+      - chatbot_n8n:/home/node/.n8n
+    depends_on:
+      - postgres
+
+volumes:
+  chatbot_pgdata:
+  chatbot_n8n:
