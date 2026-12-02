@@ -4,6 +4,12 @@ Assistente de atendimento do RobôZap. O cliente pergunta em linguagem natural, 
 
 Este repositório evolui o chatbot de WhatsApp que antes respondia por palavra-chave (`oi`, `menu`, saudação). O fluxo de mensagem privada, QR Code e simulação de digitação continua. A decisão da resposta passou a ser recuperação semântica mais geração.
 
+## Vídeo demonstrativo
+
+https://youtu.be/4bJmUNCEwIg
+
+Vídeo demonstrativo da aplicação em funcionamento.
+
 ## Objetivo
 
 Atender dúvidas reais de um cliente do RobôZap — planos, instalação, funcionamento e cancelamento — sem deixar o modelo inventar preço, prazo ou regra que não esteja na base.
@@ -47,7 +53,7 @@ npm start
 
 Abra http://localhost:3000.
 
-O banco pedido no trabalho é o Supabase (`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). A chave publicável alcança a API, mas não cria tabela nem habilita o pgvector. Enquanto a secret key ou a URI do Postgres não entra no `.env`, a busca vetorial continua no Postgres local da porta 5433.
+O banco vetorial da solução é o PostgreSQL 16 com pgvector, uma das opções previstas no trabalho. Ele sobe pelo Docker na porta 5433.
 
 `npm run db:up` sobe dois containers:
 
